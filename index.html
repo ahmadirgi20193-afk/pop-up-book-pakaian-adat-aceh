@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuk, Mengenal Pakaian Adat Aceh – Buku Pop-Up Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#050304;overflow:hidden}</style>
+</head>
+<body>
+<div class="ornament top"></div>
+<div class="ornament bottom"></div>
+<div class="tablefloor"></div>
+<div class="drape left"><i class="rod"></i></div>
+<div class="drape right"><i class="rod"></i></div>
+
+<div id="app">
+  <header>
+    <span class="spacer"></span>
+    <div class="titlebox">
+      <h1>Yuk, Mengenal Pakaian Adat Aceh</h1>
+      <p>Buku Pop-Up Digital</p>
+    </div>
+    <div class="medalwrap"><div id="medal" role="status" aria-live="polite" aria-label="Halaman"><span id="medalText">1/8</span></div></div>
+  </header>
+
+  <main id="area">
+    <button class="nav prev js-prev" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></button>
+    <div id="holder">
+      <div id="stage">
+        <img id="pageImg" alt="Halaman buku" draggable="false">
+        <div id="loading">Memuat…</div>
+        <button id="skipBtn" type="button">Lewati ▸▸</button>
+        <button id="openBtn" class="goldbig" type="button">Buka Buku</button>
+        <button id="againBtn" class="goldbig" type="button">Baca Lagi</button>
+      </div>
+    </div>
+    <button class="nav next js-next" aria-label="Halaman berikutnya"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg></button>
+  </main>
+
+  <footer>
+    <button class="nav small js-prev" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg></button>
+    <div class="controls">
+      <button id="listenBtn" class="pill" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3Z" class="f"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span>Dengarkan Lagi</span>
+      </button>
+      <button id="soundBtn" class="round" type="button" aria-label="Matikan suara" title="Suara">
+        <svg id="icSoundOn" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3Z" class="f"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <svg id="icSoundOff" viewBox="0 0 24 24" hidden><path d="M3 10v4h4l5 4V6L7 10H3Z" class="f"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+      </button>
+      <button id="fsBtn" class="round" type="button" aria-label="Layar penuh" title="Layar penuh">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+    <button class="nav small js-next" aria-label="Halaman berikutnya"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg></button>
+  </footer>
+</div>
+
+<noscript><p style="color:#e8c766;text-align:center;font-family:sans-serif">Aktifkan JavaScript untuk membuka buku ini.</p></noscript>
+
+<script>
+/* Pemuat CSS & JS: mencoba folder (css/, js/) lalu root (file rata). */
+(function () {
+  function loadJs(list, i) {
+    if (i >= list.length) return;
+    var s = document.createElement('script');
+    s.src = list[i];
+    s.onerror = function () { s.remove(); loadJs(list, i + 1); };
+    document.body.appendChild(s);
+  }
+  function loadCss(list, i, done) {
+    if (i >= list.length) { done(); return; }
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = list[i];
+    l.onload = done;
+    l.onerror = function () { l.remove(); loadCss(list, i + 1, done); };
+    document.head.appendChild(l);
+  }
+  loadCss(['css/style.css', 'style.css'], 0, function () {
+    loadJs(['js/app.js', 'app.js'], 0);
+  });
+})();
+</script>
+</body>
+</html>
