@@ -1,1 +1,1 @@
-Letakkan audio1.mp3 sampai audio8.mp3 di folder ini (atau di root bersama index.html).
+Letakkan video8.mp4 (animasi penutup) di folder ini bila ada; tanpa itu, tombol Baca Lagi memakai pudar halus ke sampul.
